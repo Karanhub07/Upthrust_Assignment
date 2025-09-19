@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Workflow API</title>
+</head>
+<body>
+  <h2>Test Workflow API</h2>
+  <button onclick="runWorkflow()">Run Workflow</button>
+  <pre id="output"></pre>
+
+  <script>
+    async function runWorkflow() {
+      const res = await fetch("http://localhost:5000/run-workflow", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          prompt: "Write a tweet about today’s weather",
+          action: "weather"
+        })
+      });
+      const data = await res.json();
+      document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
